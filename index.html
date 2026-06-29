@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Sayangku ❤️</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', 'Arial', sans-serif; min-height: 100vh; background: linear-gradient(135deg, #fce4ec, #f8bbd0, #f48fb1); overflow-x: hidden; position: relative; }
+
+  .container { max-width: 800px; margin: 0 auto; padding: 20px; position: relative; z-index: 1; }
+
+  .header { text-align: center; padding: 40px 0 20px; }
+  .header h1 { font-size: 2.5em; color: #880e4f; text-shadow: 2px 2px 4px rgba(255,255,255,0.5); animation: pulse 2s infinite; }
+  .header p { font-size: 1.2em; color: #ad1457; margin-top: 10px; }
+  @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+
+  .love-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: hidden; }
+  .love { position: absolute; top: -60px; font-size: 24px; animation: fall linear infinite; opacity: 0.7; }
+  @keyframes fall { to { transform: translateY(110vh) rotate(720deg); opacity: 0; } }
+
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin: 30px 0; }
+  .card { background: rgba(255,255,255,0.85); backdrop-filter: blur(10px); border-radius: 20px; padding: 30px; cursor: pointer; box-shadow: 0 8px 32px rgba(136,14,79,0.15); transition: all 0.3s; border: 2px solid rgba(244,143,177,0.3); text-align: center; position: relative; overflow: hidden; }
+  .card:hover { transform: translateY(-5px); box-shadow: 0 12px 40px rgba(136,14,79,0.25); border-color: #f48fb1; }
+  .card:active { transform: scale(0.97); }
+  .card .icon { font-size: 3em; margin-bottom: 15px; display: block; }
+  .card h3 { color: #880e4f; font-size: 1.3em; margin-bottom: 8px; }
+  .card p { color: #666; font-size: 0.95em; }
+  .card .tap-hint { font-size: 0.8em; color: #f48fb1; margin-top: 12px; font-style: italic; animation: blink 1.5s infinite; }
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+  .card .badge-read { position: absolute; top: 10px; right: 10px; background: #f48fb1; color: #fff; font-size: 0.7em; padding: 2px 8px; border-radius: 10px; display: none; }
+
+  .card.opened .card-front { display: none; }
+  .card .card-front { display: block; }
+  .card .card-back { display: none; }
+  .card.opened .card-back { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 180px; }
+  .card-back .moving-text { font-size: 1.4em; color: #880e4f; font-weight: bold; line-height: 1.6; animation: slideMove 3s ease-in-out infinite; }
+  @keyframes slideMove { 0% { transform: translateX(-20px); opacity: 0.3; } 50% { transform: translateX(20px); opacity: 1; } 100% { transform: translateX(-20px); opacity: 0.3; } }
+  .card-back .sub-text { margin-top: 15px; color: #ad1457; font-size: 0.95em; }
+  .card-back .close-btn { margin-top: 15px; padding: 6px 20px; border: 1px solid #f48fb1; border-radius: 20px; background: transparent; color: #ad1457; cursor: pointer; font-size: 0.85em; transition: all 0.3s; }
+  .card-back .close-btn:hover { background: #fce4ec; }
+
+  .card.advice .card-back .moving-text { color: #6a1b9a; }
+  .card.advice { border-color: #ce93d8; }
+  .card.advice:hover { border-color: #ab47bc; }
+
+  .card[data-anim="1"] .moving-text { animation: slideMove 3s ease-in-out infinite; }
+  .card[data-anim="2"] .moving-text { animation: floatUp 2.5s ease-in-out infinite; }
+  @keyframes floatUp { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+  .card[data-anim="3"] .moving-text { animation: scalePulse 2s ease-in-out infinite; }
+  @keyframes scalePulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+  .card[data-anim="4"] .moving-text { animation: waveMove 2.5s ease-in-out infinite; }
+  @keyframes waveMove { 0%, 100% { transform: translateX(-10px) rotate(-3deg); } 50% { transform: translateX(10px) rotate(3deg); } }
+  .card[data-anim="5"] .moving-text { animation: rainbowSlide 3s ease-in-out infinite; }
+  @keyframes rainbowSlide { 0% { transform: translateX(-20px); color: #e91e63; } 25% { color: #9c27b0; } 50% { transform: translateX(20px); color: #e91e63; } 75% { color: #f06292; } 100% { transform: translateX(-20px); color: #e91e63; } }
+
+  .entry-screen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #fce4ec, #f48fb1); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 1000; transition: opacity 0.8s, visibility 0.8s; }
+  .entry-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+  .entry-screen h1 { font-size: 2.8em; color: #fff; text-shadow: 2px 2px 8px rgba(136,14,79,0.3); margin-bottom: 10px; }
+  .entry-screen p { color: #fff; font-size: 1.2em; margin-bottom: 30px; opacity: 0.9; }
+  .entry-btn { background: #880e4f; color: #fff; border: none; padding: 16px 50px; border-radius: 50px; font-size: 1.2em; cursor: pointer; transition: all 0.3s; box-shadow: 0 6px 20px rgba(136,14,79,0.3); }
+  .entry-btn:hover { transform: scale(1.05); box-shadow: 0 8px 30px rgba(136,14,79,0.4); }
+  .entry-btn:active { transform: scale(0.95); }
+  .entry-stats { color: #fff; font-size: 0.9em; margin-top: 15px; opacity: 0.8; }
+
+  .sparkle { position: fixed; font-size: 20px; pointer-events: none; z-index: 999; animation: sparkleFade 1s ease-out forwards; }
+  @keyframes sparkleFade { 0% { transform: scale(0) rotate(0deg); opacity: 1; } 100% { transform: scale(1.5) rotate(360deg) translateY(-100px); opacity: 0; } }
+
+  .burst-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 998; }
+  .burst-heart { position: absolute; font-size: 28px; animation: burstOut 1.2s ease-out forwards; }
+  @keyframes burstOut { 0% { transform: translate(0,0) scale(0.5); opacity: 1; } 100% { transform: translate(var(--tx), var(--ty)) scale(1.2); opacity: 0; } }
+
+  .response-area { text-align: center; margin: 10px 0 20px; min-height: 60px; }
+  .response-text { font-size: 1.3em; color: #880e4f; font-weight: bold; opacity: 0; transition: opacity 0.5s; }
+  .response-text.show { opacity: 1; }
+
+  .db-section { background: rgba(255,255,255,0.85); backdrop-filter: blur(10px); border-radius: 20px; padding: 30px; margin: 30px 0; border: 2px solid rgba(244,143,177,0.3); }
+  .db-section h2 { color: #880e4f; text-align: center; margin-bottom: 20px; font-size: 1.5em; }
+  .db-section h2 span { display: inline-block; animation: pulse 2s infinite; }
+
+  .notes-area { display: flex; flex-direction: column; gap: 12px; }
+  .notes-area textarea { width: 100%; min-height: 100px; padding: 15px; border: 2px solid #f48fb1; border-radius: 15px; font-size: 1em; font-family: inherit; resize: vertical; outline: none; transition: border 0.3s; background: rgba(255,255,255,0.7); }
+  .notes-area textarea:focus { border-color: #880e4f; }
+  .notes-area .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .notes-area button { padding: 10px 25px; border: none; border-radius: 25px; font-size: 0.95em; cursor: pointer; transition: all 0.3s; }
+  .btn-save { background: #880e4f; color: #fff; }
+  .btn-save:hover { background: #6a1b9a; transform: scale(1.02); }
+  .btn-clear { background: #f48fb1; color: #fff; }
+  .btn-clear:hover { background: #ec407a; }
+
+  .notes-list { margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
+  .note-item { background: rgba(255,255,255,0.6); border-radius: 12px; padding: 15px; border-left: 4px solid #f48fb1; position: relative; }
+  .note-item .note-date { font-size: 0.75em; color: #ad1457; margin-bottom: 5px; }
+  .note-item .note-text { color: #333; line-height: 1.5; }
+  .note-item .note-del { position: absolute; top: 8px; right: 10px; background: none; border: none; color: #ec407a; cursor: pointer; font-size: 1.1em; opacity: 0.5; transition: opacity 0.3s; }
+  .note-item .note-del:hover { opacity: 1; }
+  .notes-empty { text-align: center; color: #999; padding: 20px; font-style: italic; }
+
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin-top: 20px; }
+  .stat-box { background: rgba(255,255,255,0.6); border-radius: 15px; padding: 15px; text-align: center; }
+  .stat-box .stat-num { font-size: 2em; color: #880e4f; font-weight: bold; }
+  .stat-box .stat-label { font-size: 0.85em; color: #666; margin-top: 5px; }
+
+  .footer { text-align: center; padding: 30px 0; color: #ad1457; font-size: 0.9em; }
+
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: #fce4ec; }
+  ::-webkit-scrollbar-thumb { background: #f48fb1; border-radius: 10px; }
+
+  @media (max-width: 600px) {
+    .header h1 { font-size: 1.8em; }
+    .card-grid { grid-template-columns: 1fr; }
+    .entry-screen h1 { font-size: 2em; }
+  }
+</style>
+</head>
+<body>
+
+<div class="entry-screen" id="entryScreen">
+  <h1>❤️ Untuk Sayangku ❤️</h1>
+  <p>~ Klik untuk masuk ~</p>
+  <button class="entry-btn" onclick="enterSite()">Buka Kartu</button>
+  <div class="entry-stats" id="entryStats"></div>
+  <div style="margin-top: 30px; background: rgba(255,255,255,0.3); padding: 15px; border-radius: 15px;">
+    <div id="qrcode" style="display: flex; justify-content: center;"></div>
+    <p style="color:#fff;margin-top:10px;font-size:0.85em;">Scan QR untuk buka</p>
+  </div>
+</div>
+
+<div class="love-container" id="loveContainer"></div>
+<div class="burst-container" id="burstContainer"></div>
+
+<div class="container">
+  <div class="header">
+    <h1>✨ Untuk Sayangku ✨</h1>
+    <p>Klik kartu di bawah untuk lihat pesan ❤️</p>
+  </div>
+
+  <div class="response-area" id="responseArea">
+    <div class="response-text" id="responseText"></div>
+  </div>
+
+  <div class="card-grid">
+    <div class="card" data-anim="1" data-idx="0" onclick="openCard(this, 0)">
+      <span class="badge-read">Dibaca</span>
+      <div class="card-front">
+        <span class="icon">💪</span>
+        <h3>Semangat Sayang</h3>
+        <p>Klik untuk baca pesan semangat</p>
+        <div class="tap-hint">~ tap ~</div>
+      </div>
+      <div class="card-back">
+        <div class="moving-text">Kamu kuat sayang! Aku selalu ada di sampingmu ❤️</div>
+        <div class="sub-text">Jangan pernah menyerah ya</div>
+        <button class="close-btn" onclick="event.stopPropagation();closeCard(this)">Tutup</button>
+      </div>
+    </div>
+
+    <div class="card" data-anim="2" data-idx="1" onclick="openCard(this, 1)">
+      <span class="badge-read">Dibaca</span>
+      <div class="card-front">
+        <span class="icon">🌷</span>
+        <h3>Cintaku Untukmu</h3>
+        <p>Klik untuk baca pesan cinta</p>
+        <div class="tap-hint">~ tap ~</div>
+      </div>
+      <div class="card-back">
+        <div class="moving-text">Aku sayang banget sama kamu! Kamu istimewa 💕</div>
+        <div class="sub-text">Selalu ingat itu ya</div>
+        <button class="close-btn" onclick="event.stopPropagation();closeCard(this)">Tutup</button>
+      </div>
+    </div>
+
+    <div class="card" data-anim="3" data-idx="2" onclick="openCard(this, 2)">
+      <span class="badge-read">Dibaca</span>
+      <div class="card-front">
+        <span class="icon">☀️</span>
+        <h3>Pengingat Manis</h3>
+        <p>Klik untuk baca pengingat</p>
+        <div class="tap-hint">~ tap ~</div>
+      </div>
+      <div class="card-back">
+        <div class="moving-text">Tersenyumlah sayang, senyummu itu indah 🌸</div>
+        <div class="sub-text">Dunia jadi lebih cerah kalau kamu senyum</div>
+        <button class="close-btn" onclick="event.stopPropagation();closeCard(this)">Tutup</button>
+      </div>
+    </div>
+
+    <div class="card advice" data-anim="4" data-idx="3" onclick="openCard(this, 3)">
+      <span class="badge-read">Dibaca</span>
+      <div class="card-front">
+        <span class="icon">📜</span>
+        <h3>Nasehat Untukmu</h3>
+        <p>Klik untuk baca nasehat</p>
+        <div class="tap-hint">~ tap ~</div>
+      </div>
+      <div class="card-back">
+        <div class="moving-text">"Setiap badai pasti berlalu. Bertahanlah, aku di sini menemanimu." 🌈</div>
+        <div class="sub-text">Kamu lebih kuat dari yang kamu kira</div>
+        <button class="close-btn" onclick="event.stopPropagation();closeCard(this)">Tutup</button>
+      </div>
+    </div>
+
+    <div class="card advice" data-anim="5" data-idx="4" onclick="openCard(this, 4)">
+      <span class="badge-read">Dibaca</span>
+      <div class="card-front">
+        <span class="icon">🕊️</span>
+        <h3>Kata-Kata Kuat</h3>
+        <p>Klik untuk baca penguat hati</p>
+        <div class="tap-hint">~ tap ~</div>
+      </div>
+      <div class="card-back">
+        <div class="moving-text">"Kegagalan bukan akhir. Setiap langkahmu berharga, teruslah melangkah sayang." 💫</div>
+        <div class="sub-text">Aku percaya kamu bisa!</div>
+        <button class="close-btn" onclick="event.stopPropagation();closeCard(this)">Tutup</button>
+      </div>
+    </div>
+
+    <div class="card advice" data-anim="2" data-idx="5" onclick="openCard(this, 5)">
+      <span class="badge-read">Dibaca</span>
+      <div class="card-front">
+        <span class="icon">🌙</span>
+        <h3>Doa Untukmu</h3>
+        <p>Klik untuk baca doa</p>
+        <div class="tap-hint">~ tap ~</div>
+      </div>
+      <div class="card-back">
+        <div class="moving-text">Semoga hari-harimu selalu diberi kebahagiaan dan kekuatan. Aku mendoakan yang terbaik untukmu 🤲❤️</div>
+        <div class="sub-text">Always remember you are loved</div>
+        <button class="close-btn" onclick="event.stopPropagation();closeCard(this)">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="db-section">
+    <h2><span>📖</span> Catatan Cinta <span>📖</span></h2>
+    <p style="text-align:center;color:#666;margin-bottom:20px;">Tulis pesan untuk sayangmu, tersimpan di browser</p>
+    <div class="notes-area">
+      <textarea id="noteInput" placeholder="Tulis pesan cinta di sini..."></textarea>
+      <div class="btn-row">
+        <button class="btn-save" onclick="saveNote()">💾 Simpan</button>
+        <button class="btn-clear" onclick="clearNotes()">🗑️ Hapus Semua</button>
+      </div>
+    </div>
+    <div class="notes-list" id="notesList"></div>
+  </div>
+
+  <div class="db-section">
+    <h2><span>📊</span> Statistik Cinta <span>📊</span></h2>
+    <p style="text-align:center;color:#666;margin-bottom:10px;">Data kunjungan dan aktivitas</p>
+    <div class="stats-grid" id="statsGrid"></div>
+  </div>
+
+  <div class="footer">
+    <p>Dibuat dengan ❤️ untuk sayangku tersayang</p>
+    <p style="font-size: 0.8em; margin-top: 5px;">~ I love you more than words can say ~</p>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script>
+// ========== DATABASE (localStorage) ==========
+const DB = {
+  _key: 'sayangku_db',
+  get() {
+    try { return JSON.parse(localStorage.getItem(this._key)) || this._default(); }
+    catch { return this._default(); }
+  },
+  set(data) { localStorage.setItem(this._key, JSON.stringify(data)); },
+  _default() {
+    return {
+      firstVisit: null,
+      visitCount: 0,
+      lastVisit: null,
+      cardsRead: [],
+      notes: []
+    };
+  }
+};
+
+function initDB() {
+  let db = DB.get();
+  let isNew = false;
+  if (!db.firstVisit) {
+    db.firstVisit = new Date().toISOString();
+    isNew = true;
+  }
+  db.visitCount = (db.visitCount || 0) + 1;
+  db.lastVisit = new Date().toISOString();
+  DB.set(db);
+  if (isNew) {
+    setTimeout(() => {
+      createBurst(window.innerWidth/2, window.innerHeight/2, 25);
+    }, 500);
+  }
+  updateEntryStats(db, isNew);
+  renderStats(db);
+  renderNotes();
+  markReadCards(db);
+}
+
+function updateEntryStats(db, isNew) {
+  const el = document.getElementById('entryStats');
+  const first = new Date(db.firstVisit);
+  el.textContent = isNew
+    ? '💖 Pertama kali! Selamat datang sayang ❤️'
+    : `💕 Kunjungan ke-${db.visitCount} · Sejak ${first.toLocaleDateString('id-ID')}`;
+}
+
+function markReadCards(db) {
+  const read = db.cardsRead || [];
+  document.querySelectorAll('.card').forEach(card => {
+    const idx = parseInt(card.dataset.idx);
+    const badge = card.querySelector('.badge-read');
+    if (read.includes(idx)) {
+      badge.style.display = 'block';
+    }
+  });
+}
+
+// ========== NOTES ==========
+function saveNote() {
+  const input = document.getElementById('noteInput');
+  const text = input.value.trim();
+  if (!text) return;
+  const db = DB.get();
+  db.notes = db.notes || [];
+  db.notes.unshift({
+    text: text,
+    date: new Date().toISOString()
+  });
+  DB.set(db);
+  input.value = '';
+  renderNotes();
+  createBurst(window.innerWidth/2, window.innerHeight/2, 6);
+}
+
+function deleteNote(idx) {
+  const db = DB.get();
+  db.notes.splice(idx, 1);
+  DB.set(db);
+  renderNotes();
+}
+
+function clearNotes() {
+  if (!confirm('Hapus semua catatan cinta?')) return;
+  const db = DB.get();
+  db.notes = [];
+  DB.set(db);
+  renderNotes();
+}
+
+function renderNotes() {
+  const db = DB.get();
+  const list = document.getElementById('notesList');
+  const notes = db.notes || [];
+  if (notes.length === 0) {
+    list.innerHTML = '<div class="notes-empty">Belum ada catatan cinta. Yuk tulis sesuatu! 💕</div>';
+    return;
+  }
+  list.innerHTML = notes.map((n, i) => {
+    const d = new Date(n.date);
+    const dateStr = d.toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+    return `<div class="note-item">
+      <div class="note-date">📅 ${dateStr}</div>
+      <div class="note-text">${escapeHtml(n.text)}</div>
+      <button class="note-del" onclick="deleteNote(${i})" title="Hapus">✕</button>
+    </div>`;
+  }).join('');
+}
+
+function escapeHtml(text) {
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML.replace(/\n/g, '<br>');
+}
+
+// ========== STATS ==========
+function renderStats(db) {
+  const grid = document.getElementById('statsGrid');
+  const first = new Date(db.firstVisit);
+  const daysSince = Math.floor((new Date() - first) / (1000 * 60 * 60 * 24));
+  const cardsRead = (db.cardsRead || []).length;
+  const totalNotes = (db.notes || []).length;
+
+  grid.innerHTML = `
+    <div class="stat-box">
+      <div class="stat-num">${db.visitCount}</div>
+      <div class="stat-label">Total Kunjungan</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">${daysSince}</div>
+      <div class="stat-label">Hari Bersama</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">${cardsRead}/6</div>
+      <div class="stat-label">Kartu Dibaca</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">${totalNotes}</div>
+      <div class="stat-label">Catatan Cinta</div>
+    </div>
+  `;
+}
+
+// ========== LOVE RAIN ==========
+const loves = ['❤️', '💕', '💗', '💖', '🌸', '✨', '💝', '💘'];
+function createLove() {
+  const container = document.getElementById('loveContainer');
+  const el = document.createElement('div');
+  el.className = 'love';
+  el.textContent = loves[Math.floor(Math.random() * loves.length)];
+  el.style.left = Math.random() * 100 + '%';
+  el.style.fontSize = (16 + Math.random() * 24) + 'px';
+  el.style.animationDuration = (5 + Math.random() * 8) + 's';
+  el.style.animationDelay = (Math.random() * 5) + 's';
+  container.appendChild(el);
+  setTimeout(() => el.remove(), 15000);
+}
+for (let i = 0; i < 30; i++) setTimeout(createLove, i * 200);
+setInterval(createLove, 500);
+
+// ========== ENTRY ==========
+function enterSite() {
+  document.getElementById('entryScreen').classList.add('hidden');
+  createBurst(document.body.clientWidth/2, document.body.clientHeight/2, 20);
+}
+
+// ========== CARDS ==========
+const responses = [
+  'Aku yakin kamu bisa melewati semuanya! 💪',
+  'Kamu adalah anugerah terindah dalam hidupku 💕',
+  'Jangan lupa bahagia ya, kamu pantas bahagia 🌸',
+  'Setiap masalah pasti ada jalan keluarnya, percayalah 🌈',
+  'Aku selalu bangga sama kamu, apa pun yang terjadi 💫',
+  'Tiada hari tanpa mendoakan yang terbaik untukmu ❤️'
+];
+
+function openCard(card, idx) {
+  const wasOpen = card.classList.contains('opened');
+  if (wasOpen) return;
+
+  document.querySelectorAll('.card.opened').forEach(c => c.classList.remove('opened'));
+  card.classList.add('opened');
+
+  // Save to DB
+  const db = DB.get();
+  db.cardsRead = db.cardsRead || [];
+  if (!db.cardsRead.includes(idx)) {
+    db.cardsRead.push(idx);
+    DB.set(db);
+    renderStats(DB.get());
+  }
+  card.querySelector('.badge-read').style.display = 'block';
+
+  // Show response
+  const rt = document.getElementById('responseText');
+  rt.textContent = responses[idx % responses.length];
+  rt.classList.add('show');
+  setTimeout(() => rt.classList.remove('show'), 4000);
+
+  const rect = card.getBoundingClientRect();
+  createBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 8);
+}
+
+function closeCard(btn) {
+  const card = btn.closest('.card');
+  card.classList.remove('opened');
+}
+
+document.addEventListener('click', function(e) {
+  if (e.target.closest('.card') || e.target.closest('.entry-btn') || e.target.closest('#qrcode')) return;
+  createBurst(e.clientX, e.clientY, 4);
+});
+
+function createBurst(cx, cy, count) {
+  const container = document.getElementById('burstContainer');
+  const emojis = ['❤️', '💕', '💗', '💖', '🌸', '✨', '💝', '💘'];
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement('div');
+    el.className = 'burst-heart';
+    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    const angle = (Math.PI * 2 / count) * i + (Math.random() - 0.5) * 0.5;
+    const dist = 60 + Math.random() * 100;
+    el.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+    el.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
+    el.style.left = cx + 'px';
+    el.style.top = cy + 'px';
+    el.style.fontSize = (18 + Math.random() * 16) + 'px';
+    container.appendChild(el);
+    setTimeout(() => el.remove(), 1200);
+  }
+}
+
+// ========== QR CODE ==========
+document.addEventListener('DOMContentLoaded', function() {
+  try {
+    new QRCode(document.getElementById('qrcode'), {
+      text: window.location.href,
+      width: 128,
+      height: 128,
+      colorDark: '#880e4f',
+      colorLight: 'rgba(255,255,255,0)',
+      correctLevel: QRCode.CorrectLevel.H
+    });
+  } catch(e) {
+    document.getElementById('qrcode').innerHTML = '<p style="color:#fff;">QR: ' + window.location.href + '</p>';
+  }
+  initDB();
+});
+</script>
+</body>
+</html>
